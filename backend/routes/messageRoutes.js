@@ -1,4 +1,5 @@
 const express = require("express");
+//const Message = require("../models/chatModel");
 const Message = require("../models/chatModel");
 const { protect } = require("../middleware/authMiddleware");
 
