@@ -1,3 +1,3 @@
 // src/utils.js
-const apiURL = "http://localhost:5000"; // your backend port
+const apiURL = "https://mern-chat-app-frzk.onrender.com"; // your backend port
 export default apiURL;

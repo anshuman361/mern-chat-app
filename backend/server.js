@@ -1,3 +1,4 @@
+// SERVER UPDATED FOR NETLIFY CORS
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
@@ -14,12 +15,20 @@ const app = express();
 const server = http.createServer(app);
 const io = socketio(server, {
   cors: {
-    origin: ["http://localhost:5173"],
-    method: ["GET", "POST"],
+    origin: ["http://localhost:5173", "https://mernchatt.netlify.app"],
+    methods: ["GET", "POST"],
     credentials: true,
   },
 });
-app.use(cors());
+
+//app.use(cors());
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "https://mernchatt.netlify.app"],
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
 mongoose
